@@ -64,27 +64,54 @@
 	} .artist-text {
 		margin-bottom: 10px;
 		text-align: left;
-	@keyframes float {
-		0% {
-			transform: tanslateY(0px);
-		50% {
-			transform: tanslateY(-10px);
-		100% {
-			transform: tanslateY(0px); 
-			}
-		}
-	} #draggable-png {
-      position: fixed;
-      top: 100px;
-      left: 100px;
-      width: 150px; 
-      cursor: grab;
-      user-select: none; 
-      touch-action: none; 
-      z-index: 1000; 
-    } #movable-png: active {
-      cursor: grabbing;
-    }
+	} .fact-box {
+  width: 80vw;
+  max-width: 700px;
+  margin: 4vh auto;
+  padding: 4vh 3vw;
+  background-color: rgba(255, 255, 255, 0.85);
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* The changing fact text */
+#fact-display {
+  font-family: "Raleway", sans-serif; /* Swap for your preferred font */
+  font-size: 1.4rem;
+  line-height: 1.5;
+  color: #102a43;
+  min-height: 3.5em; /* Prevents the box from jumping in height when fact lengths change */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2.5vh;
+}
+
+/* Interactive button styling */
+.fact-box button {
+  font-family: "Raleway", sans-serif;
+  font-size: 1rem;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  padding: 12px 28px;
+  background-color: #102a43;
+  color: #ffffff;
+  border: none;
+  border-radius: 50px; /* Pill-shaped button */
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+/* Hover & click feedback */
+.fact-box button:hover {
+  background-color: #BB958F;
+  transform: translateY(-2px); /* Slight lift on hover */
+}
+
+.fact-box button:active {
+  transform: translateY(0); /* Presses down when clicked */
+}
 	</style>
 </head>
 
@@ -110,33 +137,23 @@
 		<h2>GABBY TOWNS</h2>
 		<p>LAS VEGAS PHOTOGRAPHER AND PRINTMAKER</p>
 		</div>
+	<div class="fact-box">
+  <p id="fact-display">Click the button to learn a random fact about me!</p>
+  <button onclick="newFact()">Tell me something random</button>
+    </div>
 	</div>
-	 <img id="draggable-png" src="plane.png" alt="Draggable image" draggable="false">
+<script>
+const facts = [
+  "I started my photography career in England when I was 15!",
+  "I love to use depictions of animals and plants in my work.",
+  "My new favorite medium is Screenprinting.",
+  "Crocheting was one of the first hobbies I learned."
+];
 
-  <script>
-  const img = document.getElementById('movable-png');
-  let isDragging = false;
-  let offsetX = 0;
-  let offsetY = 0;
-
-  img.addEventListener('pointerdown', (e) => {
-    isDragging = true;
-    const rect = img.getBoundingClientRect();
-    offsetX = e.clientX - rect.left;
-    offsetY = e.clientY - rect.top;
-    img.setPointerCapture(e.pointerId);
-  });
-
-  img.addEventListener('pointermove', (e) => {
-    if (!isDragging) return;
-    img.style.left = `${e.clientX - offsetX}px`;
-    img.style.top = `${e.clientY - offsetY}px`;
-  });
-
-  img.addEventListener('pointerup', (e) => {
-    isDragging = false;
-    img.releasePointerCapture(e.pointerId);
-  });
+function newFact() {
+  const randomIndex = Math.floor(Math.random() * facts.length);
+  document.getElementById("fact-display").textContent = facts[randomIndex];
+}
 </script>
 	</div>
 </body>
