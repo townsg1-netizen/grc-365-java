@@ -67,50 +67,42 @@
 	} .fact-box {
   width: 80vw;
   max-width: 700px;
-  margin: 4vh auto;
+  margin-left: auto;
   padding: 4vh 3vw;
   background-color: rgba(255, 255, 255, 0.85);
   border-radius: 16px;
   text-align: center;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-}
-
-/* The changing fact text */
-#fact-display {
-  font-family: "Raleway", sans-serif; /* Swap for your preferred font */
-  font-size: 1.4rem;
+} #fact-display {
+  font-family: "Raleway", sans-serif;
+  font-size: 1.7rem;
   line-height: 1.5;
   color: #102a43;
-  min-height: 3.5em; /* Prevents the box from jumping in height when fact lengths change */
+  min-height: 3.5em;
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 2.5vh;
 }
-
-/* Interactive button styling */
 .fact-box button {
   font-family: "Raleway", sans-serif;
   font-size: 1rem;
   font-weight: bold;
   letter-spacing: 0.5px;
   padding: 12px 28px;
-  background-color: #102a43;
+  background-color: #9BA175;
   color: #ffffff;
   border: none;
-  border-radius: 50px; /* Pill-shaped button */
+  border-radius: 50px;
   cursor: pointer;
   transition: transform 0.2s ease, background-color 0.2s ease;
 }
-
-/* Hover & click feedback */
 .fact-box button:hover {
   background-color: #BB958F;
-  transform: translateY(-2px); /* Slight lift on hover */
+  transform: translateY(-2px); 
 }
-
 .fact-box button:active {
-  transform: translateY(0); /* Presses down when clicked */
+  transform: translateY(0);
 }
 	</style>
 </head>
@@ -137,10 +129,10 @@
 		<h2>GABBY TOWNS</h2>
 		<p>LAS VEGAS PHOTOGRAPHER AND PRINTMAKER</p>
 		</div>
+		 </div>
 	<div class="fact-box">
   <p id="fact-display">Click the button to learn a random fact about me!</p>
   <button onclick="newFact()">Tell me something random</button>
-    </div>
 	</div>
 <script>
 const facts = [
