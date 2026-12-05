@@ -112,29 +112,30 @@
 	 <img id="movable-png" src="plane.png" alt="Draggable image" draggable="false">
 
   <script>
-    const img = document.getElementById('movable-png');
-    let isDragging = false;
-    let offsetX = 0;
-    let offsetY = 0;
+  const img = document.getElementById('movable-png');
+  let isDragging = false;
+  let offsetX = 0;
+  let offsetY = 0;
 
-    img.addEventListener('pointerdown', (e) => {
-      isDragging = true;
-      offsetX = e.clientX - img.offsetLeft;
-      offsetY = e.clientY - img.offsetTop;
-      img.setPointerCapture(e.pointerId);
-    });
+  img.addEventListener('pointerdown', (e) => {
+    isDragging = true;
+    const rect = img.getBoundingClientRect();
+    offsetX = e.clientX - rect.left;
+    offsetY = e.clientY - rect.top;
+    img.setPointerCapture(e.pointerId);
+  });
 
-    img.addEventListener('pointermove', (e) => {
-      if (!isDragging) return;
-      img.style.left = `${e.clientX - offsetX}px`;
-      img.style.top = `${e.clientY - offsetY}px`;
-    });
+  img.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    img.style.left = `${e.clientX - offsetX}px`;
+    img.style.top = `${e.clientY - offsetY}px`;
+  });
 
-    img.addEventListener('pointerup', (e) => {
-      isDragging = false;
-      img.releasePointerCapture(e.pointerId);
-    });
-  </script>
+  img.addEventListener('pointerup', (e) => {
+    isDragging = false;
+    img.releasePointerCapture(e.pointerId);
+  });
+</script>
 	</div>
 </body>
 </html>
