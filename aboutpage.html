@@ -104,6 +104,43 @@
 .fact-box button:active {
   transform: translateY(0);
 }
+	.menu-row {
+		display: flex;
+		justify-content: center;
+		gap: 50px;
+		padding: 20px;
+	}
+	.menu-card {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		width: 240px;
+		height: 240px;
+		padding: 24px;
+		background-color: #BB958F;
+		border-radius: 32px;
+		font: italic 24pt/.5em Raleway, sans-serif;
+		color: #FCF8F0;
+		transition: transform 0.25s ease, background-color 0.25s ease;
+	}
+	.menu-card:hover {
+		transform: translateY(-6px);
+		background-color: #e8e1d3;
+	}
+	.circle-img {
+		width: 120px;
+		height: 150px; 
+		border-radius: 50%;
+		object-fit: cover;
+		align-self: center;
+		margin-top: 16px;
+	}
+	.card-label {
+		align-self: flex-start;
+		font-size: 16px;
+		font-weight: 600;
+		letter-spacing: 0.05em;
+	}
 	</style>
 </head>
 
@@ -147,6 +184,22 @@ function newFact() {
   document.getElementById("fact-display").textContent = facts[randomIndex];
 }
 </script>
+	<div class="menu-row">
+	<a href="gridportfolio.html" class="menu-card">
+	 <img src="portfolio.jpg" alt="Portfolio Preview" class="circle-img">
+	 <span class="card-label">PORTFOLIO &rarr;</span>
+	</a>
+	<a href="page2.html" class="menu-card">
+	 <img src="resources.jpg" alt="Resources Preview" class="circle-img">
+	 <span class="card-label">RESOURCES &rarr;</span>
+	</a>
+	<a href="page3.html" class="menu-card">
+	 <img src="contact.jpg" alt="Contact Preview" class="circle-img">
+	 <span class="card-label">CONTACT &rarr;</span>
+	</a>
+	
 	</div>
+	</div>
+	
 </body>
 </html>
